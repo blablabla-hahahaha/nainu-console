@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+}
+#app {
+  height: 100%
+}
+
+/* 内置动画效果 */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition-duration: 0.5s;
+  transition-property: height, opacity, transform;
+  transition-timing-function: cubic-bezier(0.55, 0, 0.1, 1);
+  overflow: hidden;
+}
+
+.slide-left-enter,
+.slide-right-leave-active {
+  opacity: 0;
+  transform: translate(2em, 0);
+}
+
+.slide-left-leave-active,
+.slide-right-enter {
+  opacity: 0;
+  transform: translate(-2em, 0);
+}
+
+/* 自定义整个滚动条 */
+::-webkit-scrollbar {
+  width: 6px; /* 设置滚动条的宽度 */
+  padding: 2px;
+}
+
+/* 自定义滚动条的滑块（thumb） */
+::-webkit-scrollbar-thumb {
+  opacity: 0;
+  width: 6px;
+  border-radius: 10px;
+  transition: opacity .15s,background-color .15s,border-color .15s,width .15s;
+}
+
+/* 当滑块悬停或活动时自定义滚动条的滑块 */
+::-webkit-scrollbar-thumb:hover {
+  background: #555; /* 设置滑块在悬停状态下的背景颜色 */
+}
