@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, onMounted } from 'vue';
 import { theme } from "ant-design-vue";
-import { useThemeStore } from "@/stores/system";
+import { useSystemStore } from "@/stores/system";
 import FloatLayout from "@/layout/FloatLayout.vue";
 import SiderLayout from "@/layout/SiderLayout.vue";
 import HeaderLayout from "@/layout/HeaderLayout.vue";
@@ -11,7 +11,7 @@ const { useToken } = theme;
 const { token } = useToken();
 const collapsed = ref<boolean>(window.innerWidth <= 992);
 
-const { toggleMobile } = useThemeStore()
+const { toggleMobile } = useSystemStore()
 /**
  * 监听窗口大小，判断是否适应手机
  */

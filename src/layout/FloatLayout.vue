@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { StarOutlined, AlertOutlined } from '@ant-design/icons-vue';
-import { useThemeStore } from "@/stores/system";
+import { useSystemStore } from "@/stores/system";
 
-const { toggleDark } = useThemeStore()
+const { toggleDark } = useSystemStore()
 </script>
 
 <template>

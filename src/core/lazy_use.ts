@@ -7,9 +7,13 @@ import {
     Card,
     Flex,
     Menu,
+    Spin,
     Form,
     Tabs,
     List,
+    Tree,
+    Modal,
+    Badge,
     Image,
     Table,
     Input,
@@ -24,14 +28,19 @@ import {
     Select,
     Button,
     Drawer,
+    Tooltip,
     Comment,
     Divider,
+    Progress,
     Skeleton,
     Checkbox,
     Dropdown,
     Carousel,
     Collapse,
     Segmented,
+    Typography,
+    Breadcrumb,
+    Popconfirm,
     Pagination,
     FloatButton,
     ConfigProvider
@@ -45,9 +54,13 @@ export default (vue: Vue<Element>) => {
     vue.use(Card)
     vue.use(Flex)
     vue.use(Menu)
+    vue.use(Spin)
     vue.use(Form)
     vue.use(Tabs)
     vue.use(List)
+    vue.use(Tree)
+    vue.use(Modal)
+    vue.use(Badge)
     vue.use(Image)
     vue.use(Table)
     vue.use(Input)
@@ -62,14 +75,19 @@ export default (vue: Vue<Element>) => {
     vue.use(Select)
     vue.use(Button)
     vue.use(Drawer)
+    vue.use(Tooltip)
     vue.use(Comment)
     vue.use(Divider)
+    vue.use(Progress)
     vue.use(Skeleton)
     vue.use(Checkbox)
     vue.use(Dropdown)
     vue.use(Carousel)
     vue.use(Collapse)
     vue.use(Segmented)
+    vue.use(Typography)
+    vue.use(Breadcrumb)
+    vue.use(Popconfirm)
     vue.use(Pagination)
     vue.use(FloatButton)
     vue.use(ConfigProvider)

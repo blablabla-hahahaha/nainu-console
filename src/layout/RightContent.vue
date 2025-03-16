@@ -4,8 +4,8 @@ import {
   LogoutOutlined,
   UserOutlined
 } from '@ant-design/icons-vue';
-
 import { useRouter } from "vue-router";
+
 const router = useRouter();
 </script>
 

@@ -2,6 +2,7 @@
 import { theme } from "ant-design-vue";
 import RightContent from "@/layout/RightContent.vue";
 import { MenuUnfoldOutlined, MenuFoldOutlined } from '@ant-design/icons-vue';
+import HeaderMenu from "@/layout/HeaderMenu.vue";
 
 const { useToken } = theme;
 const { token } = useToken();
@@ -22,6 +23,7 @@ const collapsed = defineModel("collapsed", { type: Boolean, default: false })
           <menu-fold-outlined v-else @click="() => (collapsed = !collapsed)" />
         </div>
       </a-space>
+      <header-menu />
       <div style="flex: 1 1 0;"></div>
       <div>
         <right-content/>

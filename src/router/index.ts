@@ -23,11 +23,25 @@ const router = createRouter({
           component: () => import('@/views/HomeView.vue'),
         },
         {
-          path: '/link',
-          name: 'link',
-          meta: { title: '百度', icon: 'HomeOutlined' },
-          component: () => import('@/views/HomeView.vue'),
-        },
+          path: '/article',
+          name: 'Article',
+          meta: { title: '文章管理', icon: 'ReadOutlined' },
+          redirect: '/article/list',
+          children: [
+            {
+              path: '/article/list',
+              name: 'ArticleList',
+              meta: { title: '文章列表', hidden: true },
+              component: () => import('@/views/article/list/ArticleList.vue'),
+            },
+            {
+              path: '/article/edit',
+              name: 'ArticleEdit',
+              meta: { title: '文章编辑', hidden: true },
+              component: () => import('@/views/article/edit/ArticleEdit.vue'),
+            }
+          ]
+        }
       ],
     },
   ],

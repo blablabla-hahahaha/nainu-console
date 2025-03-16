@@ -92,6 +92,16 @@ class Request {
     }
 }
 
+export const BASE_URL = 'http://127.0.0.1:8080'
+
+export const download = (id: string) => {
+    return `${BASE_URL}/file/${id}`
+}
+
+export const upload = (parentId: string) => {
+    return `${BASE_URL}/console/attachment/upload/${parentId}`
+}
+
 export default new Request({
-    baseURL: 'http://127.0.0.1:8080'
+    baseURL: BASE_URL
 })

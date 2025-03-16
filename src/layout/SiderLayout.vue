@@ -3,7 +3,7 @@ import { h, watch, ref } from 'vue'
 import { storeToRefs } from "pinia";
 import { useRouter } from 'vue-router'
 import { getIcon } from '@/core/icons'
-import { useThemeStore } from "@/stores/system";
+import { useSystemStore } from "@/stores/system";
 import { type ItemType, theme } from 'ant-design-vue';
 import { MenuUnfoldOutlined, MenuFoldOutlined } from '@ant-design/icons-vue';
 import Logo from '@/assets/logo.svg'
@@ -15,7 +15,7 @@ const collapsed = defineModel("collapsed", { type: Boolean, default: false })
 const selectedKeys = ref<any>(['/home'])
 const openKeys = ref<any>([])
 
-const themeStore = useThemeStore()
+const themeStore = useSystemStore()
 const { isMobile, dark } = storeToRefs(themeStore)
 
 const router = useRouter();

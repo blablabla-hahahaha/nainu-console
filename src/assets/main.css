@@ -31,7 +31,14 @@ body {
 /* 自定义整个滚动条 */
 ::-webkit-scrollbar {
   width: 6px; /* 设置滚动条的宽度 */
+  height: 6px;
   padding: 2px;
+}
+
+/* 自定义滚动条的背景 */
+::-webkit-scrollbar-track {
+  background: #d3d3d3;
+  border-radius: 6px;
 }
 
 /* 自定义滚动条的滑块（thumb） */
@@ -39,10 +46,16 @@ body {
   opacity: 0;
   width: 6px;
   border-radius: 10px;
+  background: #989898;
   transition: opacity .15s,background-color .15s,border-color .15s,width .15s;
 }
 
 /* 当滑块悬停或活动时自定义滚动条的滑块 */
 ::-webkit-scrollbar-thumb:hover {
-  background: #555; /* 设置滑块在悬停状态下的背景颜色 */
+  background: #737373; /* 设置滑块在悬停状态下的背景颜色 */
+}
+
+/* 修复子组件无法撑大 spin 的 bug */
+.ant-spin-nested-loading, .ant-spin-container, .ant-spin {
+  position: unset !important;
 }

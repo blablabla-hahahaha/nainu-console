@@ -2,10 +2,11 @@
 import { watch, ref } from "vue";
 import { storeToRefs } from 'pinia';
 import { RouterView } from 'vue-router'
-import { useThemeStore } from "@/stores/system";
+import { useSystemStore } from "@/stores/system";
+import zhCN from 'ant-design-vue/es/locale/zh_CN';
 import { theme as antDesignTheme } from "ant-design-vue";
 
-const themeStore = useThemeStore()
+const themeStore = useSystemStore()
 const { dark } = storeToRefs(themeStore)
 const { darkAlgorithm, defaultAlgorithm } = antDesignTheme;
 
@@ -32,7 +33,7 @@ watch(dark, (obj)=> {
 </script>
 
 <template>
-  <a-config-provider :theme="theme">
+  <a-config-provider :theme="theme" :locale="zhCN">
     <a-app>
       <router-view />
     </a-app>
