@@ -59,3 +59,10 @@ body {
 .ant-spin-nested-loading, .ant-spin-container, .ant-spin {
   position: unset !important;
 }
+
+/** 优化组件样式 **/
+.ant-page-header {
+  padding: 28px 24px;
+  width: 100%;
+  height: 100%;
+}

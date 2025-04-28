@@ -41,6 +41,12 @@ const router = createRouter({
               component: () => import('@/views/article/edit/ArticleEdit.vue'),
             }
           ]
+        },
+        {
+          path: '/test',
+          name: 'Test',
+          meta: { title: 'Test', icon: 'ReadOutlined' },
+          component: () => import('@/views/test/TestView.vue'),
         }
       ],
     },

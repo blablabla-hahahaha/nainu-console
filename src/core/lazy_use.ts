@@ -1,4 +1,7 @@
 import { type App as Vue } from 'vue'
+import { fas } from '@fortawesome/free-solid-svg-icons'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import {
     App,
     Row,
@@ -28,6 +31,7 @@ import {
     Select,
     Button,
     Drawer,
+    Popover,
     Tooltip,
     Comment,
     Divider,
@@ -38,6 +42,7 @@ import {
     Carousel,
     Collapse,
     Segmented,
+    PageHeader,
     Typography,
     Breadcrumb,
     Popconfirm,
@@ -46,6 +51,7 @@ import {
     ConfigProvider
 } from "ant-design-vue";
 
+library.add(fas)
 export default (vue: Vue<Element>) => {
     vue.use(App)
     vue.use(Row)
@@ -75,6 +81,7 @@ export default (vue: Vue<Element>) => {
     vue.use(Select)
     vue.use(Button)
     vue.use(Drawer)
+    vue.use(Popover)
     vue.use(Tooltip)
     vue.use(Comment)
     vue.use(Divider)
@@ -85,6 +92,7 @@ export default (vue: Vue<Element>) => {
     vue.use(Carousel)
     vue.use(Collapse)
     vue.use(Segmented)
+    vue.use(PageHeader)
     vue.use(Typography)
     vue.use(Breadcrumb)
     vue.use(Popconfirm)

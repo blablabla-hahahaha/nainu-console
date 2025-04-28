@@ -90,52 +90,54 @@ const onOperation = async (id:string, operationCode: 'recycle' | 'delete' | 'rec
 </script>
 
 <template>
-  <a-flex justify="flex-start" align="flex-start" gap="small" vertical style="width: 100%; height: 100%;">
-    <article-list-header-component
-      style="width: 100%;"
-      v-model:search="currentSearch"
-      @search="search => onLoad(currentPagination.current, currentPagination.pageSize, search)"
-    >
-      <a-button :icon="h(PlusOutlined)" type="primary" @click="router.push({ name: 'ArticleEdit' })">
-        新建文章
-      </a-button>
-    </article-list-header-component>
-    <a-list
-      item-layout="horizontal"
-      :pagination="currentPagination"
-      :data-source="currentPagination.records"
-      style="width: 100%; height: 100%;"
-    >
-      <template #renderItem="{ item }">
-        <article-item-component
-          :title="item.title"
-          :cover="item.cover"
-          :summary="item.summary"
-          :views="item.views"
-          :likes="item.likes"
-          :comments="item.comments"
-          :top-status="item.topStatus"
-          :recycle-status="item.recycleStatus"
-          :has-updated="item.hasUpdated"
-          :publish-status="item.publishStatus"
-          :visible-status="item.visibleStatus"
-          :update-time="item.updateTime"
-          @edit="router.push({ name: 'ArticleEdit', query: { id: item.id } })"
-          @recycle="onOperation(item.id, 'recycle')"
-          @delete="onOperation(item.id, 'delete')"
-          @recover="onOperation(item.id, 'recover')"
-          @setting="currentSetting = item"
-        />
-      </template>
-    </a-list>
-    <article-settings-component
-      v-model:value="currentSetting"
-      :open="!!currentSetting"
-      @close="currentSetting = undefined"
-      @publish="onSetting"
-      @revoke-publish="onRevokePublish"
-    />
-  </a-flex>
+  <a-page-header>
+    <a-flex justify="flex-start" align="flex-start" gap="small" vertical style="width: 100%; height: 100%;">
+      <article-list-header-component
+        style="width: 100%;"
+        v-model:search="currentSearch"
+        @search="search => onLoad(currentPagination.current, currentPagination.pageSize, search)"
+      >
+        <a-button :icon="h(PlusOutlined)" type="primary" @click="router.push({ name: 'ArticleEdit' })">
+          新建文章
+        </a-button>
+      </article-list-header-component>
+      <a-list
+        item-layout="horizontal"
+        :pagination="currentPagination"
+        :data-source="currentPagination.records"
+        style="width: 100%; height: 100%;"
+      >
+        <template #renderItem="{ item }">
+          <article-item-component
+            :title="item.title"
+            :cover="item.cover"
+            :summary="item.summary"
+            :views="item.views"
+            :likes="item.likes"
+            :comments="item.comments"
+            :top-status="item.topStatus"
+            :recycle-status="item.recycleStatus"
+            :has-updated="item.hasUpdated"
+            :publish-status="item.publishStatus"
+            :visible-status="item.visibleStatus"
+            :update-time="item.updateTime"
+            @edit="router.push({ name: 'ArticleEdit', query: { id: item.id } })"
+            @recycle="onOperation(item.id, 'recycle')"
+            @delete="onOperation(item.id, 'delete')"
+            @recover="onOperation(item.id, 'recover')"
+            @setting="currentSetting = item"
+          />
+        </template>
+      </a-list>
+      <article-settings-component
+        v-model:value="currentSetting"
+        :open="!!currentSetting"
+        @close="currentSetting = undefined"
+        @publish="onSetting"
+        @revoke-publish="onRevokePublish"
+      />
+    </a-flex>
+  </a-page-header>
 </template>
 
 <style lang="less" scoped>

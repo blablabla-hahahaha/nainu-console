@@ -3,7 +3,7 @@ import { useSystemStore } from "@/stores/system";
 import { storeToRefs } from "pinia";
 
 const themeStore = useSystemStore()
-const { isMobile, loading, loadingTip } = storeToRefs(themeStore)
+const { loading, loadingTip } = storeToRefs(themeStore)
 </script>
 
 <template>
@@ -11,16 +11,7 @@ const { isMobile, loading, loadingTip } = storeToRefs(themeStore)
     <router-view v-slot="{ Component, route }">
       <a-spin :spinning="loading" :tip="loadingTip">
         <transition name="slide-left" mode="out-in">
-          <div
-            :key="route.path"
-            :style="{
-              paddingLeft: isMobile ? '12px' : '24px',
-              paddingRight: isMobile ? '12px' : '24px',
-              paddingTop: isMobile ? '12px' : '28px',
-              paddingBottom: isMobile ? '12px' : '28px'
-            }"
-            class="layout-content-absolute"
-          >
+          <div :key="route.path" class="layout-content-absolute">
             <component :is="Component"/>
           </div>
         </transition>
