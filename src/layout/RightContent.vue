@@ -25,7 +25,7 @@ const router = useRouter();
             <UserOutlined />
           </template>
         </a-avatar>
-        <span style="margin-left: 10px">Nainu Pro</span>
+        <span style="margin-left: 10px">云燕</span>
       </div>
     </a-dropdown>
   </a-space>

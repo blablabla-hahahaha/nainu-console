@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import {theme} from "ant-design-vue";
-import {h} from "vue";
+import {h, ref} from "vue";
 import { type Editor } from '@tiptap/vue-3'
+import { MinusOutlined } from '@ant-design/icons-vue';
 import { type Level } from '@tiptap/extension-heading'
 import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
 
@@ -9,6 +10,27 @@ const { editor } = defineProps<{ editor?: Editor }>()
 
 const { useToken } = theme;
 const { token } = useToken();
+
+const linkOpen = ref(false)
+const linkText = ref()
+const linkHref = ref()
+
+/**
+ * 打开设置链接窗口
+ */
+const onLinkOpen = () => {
+  const { selection, doc } = editor?.state || {}
+  linkText.value = (selection && !selection.empty) ? doc?.textBetween(selection.from, selection.to) : '链接'
+  linkHref.value = editor?.getAttributes('link').href
+}
+
+/**
+ * 设置链接
+ */
+const onLinkSet = () => {
+  editor?.chain().focus().extendMarkRange('link').setLink({ href: linkHref.value }).run()
+  linkOpen.value = false
+}
 </script>
 
 <template>
@@ -208,6 +230,36 @@ const { token } = useToken();
     </a-tooltip>
 
     <a-divider type="vertical" />
+
+    <a-dropdown v-model:open="linkOpen" :trigger="['click']" @click.prevent="onLinkOpen">
+      <a-button
+        class="editor-item-btn" type="text"
+        :style="{ backgroundColor: editor?.isActive({ textAlign: 'right' }) ? token.colorFill : null }"
+        :icon="h(FontAwesomeIcon, { icon: ['fas', 'paperclip'] })"
+      />
+      <template #overlay>
+        <a-flex justify="center" align="flex-start" :gap="4" vertical class="link-contain">
+          <a-input v-model:value="linkText" placeholder="文本" />
+          <a-input v-model:value="linkHref" placeholder="链接地址" @pressEnter="onLinkSet"/>
+          <a-button size="small" @click.prevent="onLinkSet" :disabled="!linkHref">确认</a-button>
+        </a-flex>
+      </template>
+    </a-dropdown>
+    <a-tooltip placement="bottom" title="插入引用">
+      <a-button
+        class="editor-item-btn" type="text"
+        :style="{ backgroundColor: editor?.isActive('blockquote') ? token.colorFill : null }"
+        :icon="h(FontAwesomeIcon, { icon: ['fas', 'quote-left'] })"
+        @click="editor?.chain().focus().toggleBlockquote().run()"
+      />
+    </a-tooltip>
+    <a-tooltip placement="bottom" title="插入分割线">
+      <a-button
+        class="editor-item-btn" type="text"
+        :icon="h(MinusOutlined)"
+        @click="editor?.chain().focus().setHorizontalRule().run()"
+      />
+    </a-tooltip>
   </a-flex>
 </template>
 
@@ -215,5 +267,16 @@ const { token } = useToken();
 .editor-item-btn {
   font-size: 14px;
   font-weight: 100;
+}
+.link-contain {
+  padding: 14px 12px;
+  input {
+    min-width: 260px;
+    margin-bottom: 4px;
+  }
+  button {
+    margin-bottom: 2px;
+    margin-top: 4px;
+  }
 }
 </style>

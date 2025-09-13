@@ -102,7 +102,7 @@ watch(
           :items="[{
             disabled: true,
             key: 'collapsed',
-            label: 'Nainu Pro',
+            label: '云燕',
             icon: h('img', {
               src: Logo,
               width: 22
@@ -150,7 +150,7 @@ watch(
         :items="[{
           disabled: true,
           key: 'collapsed',
-          label: 'Nainu Pro',
+          label: '云燕',
           icon: h('img', {
             src: Logo,
             width: 22

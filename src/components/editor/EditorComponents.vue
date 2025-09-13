@@ -7,6 +7,11 @@ import Underline from '@tiptap/extension-underline'
 import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
 import StarterKit from '@tiptap/starter-kit'
+import Link from "@tiptap/extension-link";
+import TableHeader from '@tiptap/extension-table-header'
+import TableCell from '@tiptap/extension-table-cell'
+import TableRow from '@tiptap/extension-table-row'
+import Table from '@tiptap/extension-table'
 import {onUnmounted, watch} from "vue";
 import EditorHeaderComponents from "@/components/editor/components/EditorHeaderComponents.vue";
 
@@ -17,13 +22,20 @@ const props = withDefaults(defineProps<{ value?: string }>(), {
 const editor = useEditor({
   content: "<p>I'm running Tiptap with Vue.js. 🎉</p>",
   extensions: [
-    StarterKit, Underline, Superscript, Subscript, TaskList,
+    StarterKit, Underline, Superscript, Subscript, TaskList, TableRow, TableHeader, TableCell,
     TaskItem.configure({
       nested: true,
     }),
+    Link.configure({
+      openOnClick: true,
+      defaultProtocol: 'https',
+    }),
     TextAlign.configure({
       types: ['heading', 'paragraph'],
-    })
+    }),
+    Table.configure({
+      resizable: true,
+    }),
   ],
   autofocus: true,
   injectCSS: true,
